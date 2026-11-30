@@ -12,8 +12,7 @@ const int E = 9;
 int parent[V];
 
 //find parent recursively with PATH COMPRESSION (changes the path to minimum weight)
-int findParent(int x)
-{
+int findParent(int x){
     if(parent[x] == x){
         return x;
     }
@@ -22,8 +21,7 @@ int findParent(int x)
 }
 
 //to make connected graph
-void unionSet(int u , int v)
-{   
+void unionSet(int u , int v){   
     int a = findParent(u);
     int b = findParent(v);
 
@@ -34,14 +32,10 @@ void unionSet(int u , int v)
 }
 
 //sorting edges MINIMUM FIRST
-void sortEdges(Edge edges[])
-{
-    for(int i = 0 ; i < E-1; i++)
-    {
-        for(int j = 0 ; j< E-1-i ; j++)
-        {
-            if(edges[j].w > edges[j+1].w)
-            {   
+void sortEdges(Edge edges[]){
+    for(int i = 0 ; i < E-1; i++){
+        for(int j = 0 ; j< E-1-i ; j++){
+            if(edges[j].w > edges[j+1].w){   
                 Edge temp = edges[j];
                 edges[j] = edges[j+1];
                 edges[j+1] = temp;
@@ -51,8 +45,7 @@ void sortEdges(Edge edges[])
 }
 
 
-void kruskalMST(Edge edges[])
-{
+void kruskalMST(Edge edges[]){
     sortEdges(edges);
 
     //initially each vetex is a parent of its own
@@ -64,8 +57,7 @@ void kruskalMST(Edge edges[])
     int count = 0 ; //to keep track of the vertices printed and ACTUAL vertices
     cout <<" MST EDGES: "<<endl;
 
-    for(int i = 0 ; i < E && count < V-1 ; i++)
-    {
+    for(int i = 0 ; i < E && count < V-1 ; i++){
 
         int u = edges[i].u;
         int v = edges[i].v;
@@ -75,8 +67,7 @@ void kruskalMST(Edge edges[])
         int b = findParent(v);
 
         //if no cycle
-        if(a!=b)
-        {
+        if(a!=b){
             cout << u << " - " << v << " : " << w << endl;
 
             total += w;
@@ -86,10 +77,12 @@ void kruskalMST(Edge edges[])
             count++;
         }
     }
-    if (count == V - 1)
-        cout << "Total MST Weight = " << total << endl;
-    else
-        cout << "MST does not exist. Graph is disconnected." << endl;
+    if (count == V - 1){
+    	cout << "Total MST Weight = " << total << endl;
+	} 
+    else{
+    	cout << "MST does not exist. Graph is disconnected." << endl;
+	}
 }
 
 int main() {

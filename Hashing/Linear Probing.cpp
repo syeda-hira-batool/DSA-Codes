@@ -49,6 +49,24 @@ void display(){
     }
 }
 
+void deleteKey(int key){
+	
+	int index = hashFunction(key);
+	int start = index;
+	
+	while(hashTable[index] != -1){
+		if(hashTable[index] == key){
+			hashTable[index] = 0; //delete
+			return;
+		}
+		index = (index+1) % SIZE;
+		if(index == start){
+			break;
+		}
+		return;
+	}
+	cout << "Key not found for deletion";
+}
 int main(){
 	
     for (int i = 0; i < SIZE; i++){

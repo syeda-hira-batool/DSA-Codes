@@ -51,6 +51,21 @@ void search(int key){
     cout << "Not found!" << endl;
 }
 
+void deleteKey(int key){
+	int index = key % SIZE;
+	for(int i=0;i <SIZE; i++){
+		int newIndex = (index + i*i) % SIZE;
+		if(hashTable[newIndex] == -1){
+			break;
+		}
+		if(hashTable[newIndex] == key){
+			hashTable[newIndex] = -1;
+			return;
+		}
+	}
+	cout << "Key not found to delete" << endl;
+	return;
+}
 void display(){
 	
     for (int i = 0; i < SIZE; i++){

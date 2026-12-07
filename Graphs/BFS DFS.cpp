@@ -8,36 +8,30 @@ bool visited[MAX];
 int vertices;
 
 // DFS
-void DFS(int vertex)
-{
+void DFS(int vertex){
     cout << vertex << " ";
     visited[vertex] = true;
 
-    for (int i = 0; i < vertices; i++)
-    {
+    for (int i = 0; i < vertices; i++){
         if (adj[vertex][i] == 1 && !visited[i])
             DFS(i);
     }
 }
 
 // BFS
-void BFS(int start)
-{
+void BFS(int start){
     int queue[MAX];
     int front = 0, rear = 0;
 
     visited[start] = true;
     queue[rear++] = start;
 
-    while (front < rear)
-    {
+    while (front < rear){
         int vertex = queue[front++];
         cout << vertex << " ";
 
-        for (int i = 0; i < vertices; i++)
-        {
-            if (adj[vertex][i] == 1 && !visited[i])
-            {
+        for (int i = 0; i < vertices; i++){
+            if (adj[vertex][i] == 1 && !visited[i]){
                 visited[i] = true;
                 queue[rear++] = i;
             }
@@ -45,8 +39,8 @@ void BFS(int start)
     }
 }
 
-int main()
-{
+int main(){
+
     vertices = 6;
 
     // Initialize adjacency matrix

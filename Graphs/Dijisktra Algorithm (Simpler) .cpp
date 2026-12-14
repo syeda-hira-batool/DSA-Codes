@@ -31,10 +31,14 @@ void disjistra(int src){
 	dist[src] = 0;
 	
 	for(int count =0; count<V-1; count++){
-		int u = minDis(dist[v], done[v])
-		if(!done && graph[u][v]!= 1 && dist[u] + graph[u][v] < dist[v]){
-			dist[v] = dist[u] + graph[u][v];
+		int u = minDis(dist, done);
+		done[u] = true;
+		for(int v=0; v<V; v++){
+			if(!done && graph[u][v]!= 1 && dist[u] + graph[u][v] < dist[v]){
+				dist[v] = dist[u] + graph[u][v];
+			}		
 		}
+		
 	}
 	
 	cout << "Vertex distance from source: " << endl;
